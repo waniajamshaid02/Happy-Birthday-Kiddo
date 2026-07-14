@@ -1,0 +1,362 @@
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    radial-gradient(circle at top,#1a2455,#050816 65%,#000);
+
+    font-family:'Poppins',sans-serif;
+
+    color:white;
+
+}
+
+/* ---------------- STARS ---------------- */
+
+.stars{
+
+    position:absolute;
+    inset:0;
+
+    background-image:
+
+    radial-gradient(2px 2px at 15% 20%,white,transparent),
+    radial-gradient(2px 2px at 30% 80%,white,transparent),
+    radial-gradient(2px 2px at 70% 15%,white,transparent),
+    radial-gradient(2px 2px at 85% 60%,white,transparent),
+    radial-gradient(2px 2px at 45% 45%,white,transparent),
+    radial-gradient(2px 2px at 60% 90%,white,transparent),
+    radial-gradient(2px 2px at 5% 65%,white,transparent),
+    radial-gradient(2px 2px at 95% 30%,white,transparent);
+
+    animation:twinkle 5s infinite alternate;
+
+}
+
+/* ---------------- MOON ---------------- */
+
+.moon{
+
+    position:absolute;
+
+    width:130px;
+    height:130px;
+
+    top:70px;
+    right:90px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle at 35% 35%,
+    #fffdf4,
+    #ffe7a1,
+    #f6c547);
+
+    box-shadow:
+
+    0 0 30px rgba(255,225,120,.7),
+
+    0 0 80px rgba(255,225,120,.25);
+
+    animation:floatMoon 8s ease-in-out infinite;
+
+}
+
+/* ---------------- SHOOTING STAR ---------------- */
+
+.shooting-star{
+
+    position:absolute;
+
+    top:120px;
+    left:-200px;
+
+    width:180px;
+    height:2px;
+
+    background:linear-gradient(90deg,white,transparent);
+
+    transform:rotate(-25deg);
+
+    animation:shoot 8s linear infinite;
+
+}
+
+/* ---------------- CARD ---------------- */
+
+.container{
+
+    position:relative;
+
+    z-index:5;
+
+    width:90%;
+    max-width:760px;
+
+    text-align:center;
+
+    padding:60px;
+
+    border-radius:30px;
+
+    backdrop-filter:blur(18px);
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+
+    0 0 40px rgba(255,255,255,.05);
+
+}
+
+/* ---------------- TITLE ---------------- */
+
+h1{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:64px;
+
+    font-weight:700;
+
+    margin-bottom:35px;
+
+}
+
+/* ---------------- TEXT ---------------- */
+
+p{
+
+    font-size:22px;
+
+    line-height:1.8;
+
+    color:#dedede;
+
+}
+
+/* ---------------- BUTTON ---------------- */
+
+button{
+
+    margin-top:45px;
+
+    padding:18px 45px;
+
+    font-size:18px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    background:white;
+
+    color:#050816;
+
+    font-weight:600;
+
+    transition:.4s;
+
+}
+
+button:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 10px 35px rgba(255,255,255,.25);
+
+}
+
+/* ---------------- LETTER ---------------- */
+
+#letter{
+
+    position:absolute;
+
+    width:85%;
+
+    max-width:780px;
+
+    text-align:center;
+
+    padding:60px;
+
+    border-radius:30px;
+
+    backdrop-filter:blur(18px);
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+#letter h2{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:52px;
+
+    margin-bottom:30px;
+
+}
+
+#letter p{
+
+    white-space:pre-line;
+
+    line-height:2;
+
+    font-size:21px;
+
+}
+
+.hidden{
+
+    display:none;
+
+}
+
+/* ---------------- FIREWORK CANVAS ---------------- */
+
+#fireworks{
+
+    position:fixed;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+    pointer-events:none;
+
+}
+
+/* ---------------- ANIMATIONS ---------------- */
+
+@keyframes twinkle{
+
+0%{
+
+opacity:.45;
+
+}
+
+100%{
+
+opacity:1;
+
+}
+
+}
+
+@keyframes floatMoon{
+
+0%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+100%{
+
+transform:translateY(0px);
+
+}
+
+}
+
+@keyframes shoot{
+
+0%{
+
+left:-250px;
+top:100px;
+opacity:0;
+
+}
+
+10%{
+
+opacity:1;
+
+}
+
+45%{
+
+left:120%;
+top:320px;
+opacity:0;
+
+}
+
+100%{
+
+opacity:0;
+
+}
+
+}
+
+/* ---------------- MOBILE ---------------- */
+
+@media(max-width:700px){
+
+.container{
+
+padding:35px 25px;
+
+}
+
+h1{
+
+font-size:46px;
+
+}
+
+p{
+
+font-size:18px;
+
+}
+
+button{
+
+width:100%;
+
+}
+
+.moon{
+
+width:90px;
+height:90px;
+top:30px;
+right:30px;
+
+}
+
+}
